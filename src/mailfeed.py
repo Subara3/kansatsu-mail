@@ -164,8 +164,8 @@ def strip_jpeg(data):
             continue
         seglen = struct.unpack(">H", data[i + 2:i + 4])[0]
         seg = data[i:i + 2 + seglen]
-        if marker == 0xE1:
-            orient = max(orient, jpeg_orientation(seg[4:]))
+        if marker == 0xE1 and seg[4:10] == b"Exif\x00\x00":
+            orient = jpeg_orientation(seg[4:])
         drop = marker == 0xFE or (0xE1 <= marker <= 0xEF and marker not in (0xE2, 0xEE))
         if not drop:                             # APP0(JFIF)・APP2(色の情報)・APP14(Adobe)・量子化表などは残す
             out.append(seg)                      # APP1(Exif/XMP)・APP13(IPTC)・コメントなどは捨てる
@@ -176,7 +176,8 @@ def strip_jpeg(data):
         tiff = b"MM\x00\x2a\x00\x00\x00\x08" + struct.pack(">H", 1) + \
             struct.pack(">HHIHH", 0x0112, 3, 1, orient, 0) + b"\x00\x00\x00\x00"
         app1 = b"Exif\x00\x00" + tiff
-        out.insert(1, b"\xff\xe1" + struct.pack(">H", len(app1) + 2) + app1)
+        pos = 2 if len(out) > 1 and out[1][:2] == b"\xff\xe0" else 1   # JFIF(APP0) があればその後ろ
+        out.insert(pos, b"\xff\xe1" + struct.pack(">H", len(app1) + 2) + app1)
     return b"".join(out), orient
 
 
