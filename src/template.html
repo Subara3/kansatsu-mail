@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="メールを送るだけで更新される、北海道の季節の観測ノート（デモ）">
+<link rel="alternate" type="application/atom+xml" title="{{title}}" href="atom.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f1e8; --ink:#23303a; --sub:#5d6870; --rule:#cfd8d3;
+  --frost:#2f6f8f; --berry:#b4432f; --card:#fbfaf5;
+}
+@media (prefers-color-scheme: dark){
+  :root{--paper:#161b1f; --ink:#e7e4da; --sub:#9aa5ab; --rule:#2c3539; --frost:#7fb7d2; --berry:#e07a63; --card:#1d2428}
+}
+*{box-sizing:border-box}
+body{
+  margin:0; color:var(--ink); background-color:var(--paper);
+  background-image:linear-gradient(var(--rule) 1px, transparent 1px);
+  background-size:100% 2.1rem;
+  font:400 16px/2.1rem "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+.wrap{max-width:46rem; margin:0 auto; padding:2.1rem 1.25rem 4.2rem 1.25rem}
+header{border-left:3px solid var(--berry); padding-left:1.1rem; margin-left:-1.1rem}
+h1{font:700 clamp(1.6rem,4vw,2.3rem)/1.35 "Shippori Mincho", serif; margin:0 0 .5rem; letter-spacing:.04em}
+.lead{margin:0; color:var(--sub)}
+.notice{margin:1.05rem 0 0; padding:.2rem .9rem; background:var(--card); border:1px dashed var(--berry); color:var(--ink); font-size:.92rem; line-height:1.8}
+.meta{font-size:.85rem; color:var(--sub); margin:.6rem 0 0}
+.meta a{color:var(--frost)}
+.chips{display:flex; flex-wrap:wrap; gap:.35rem .5rem; list-style:none; padding:0; margin:1.4rem 0 0}
+.chips li{display:flex; align-items:center; gap:.4rem; padding:0 .7rem; border:1px solid var(--rule); background:var(--card); border-radius:2px; line-height:1.9rem; font-size:.9rem}
+.chips b{font-weight:500; color:var(--frost)}
+section{margin-top:2.1rem}
+h2{font:700 1.05rem/2.1rem "Shippori Mincho", serif; margin:0; color:var(--sub); letter-spacing:.08em}
+ol{list-style:none; padding:0; margin:0}
+li[id]{position:relative; padding:.5rem 0 .9rem 1.4rem; border-left:1px solid var(--rule); margin-left:.35rem;
+  opacity:0; transform:translateY(12px); animation:rise .45s ease-out forwards}
+li[id]::before{content:""; position:absolute; left:-5px; top:1.25rem; width:9px; height:9px; border-radius:50%; background:var(--frost)}
+li[id]:nth-child(2){animation-delay:.06s} li[id]:nth-child(3){animation-delay:.12s} li[id]:nth-child(n+4){animation-delay:.18s}
+@keyframes rise{to{opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce){li[id]{animation:none; opacity:1; transform:none}}
+.head{margin:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .8rem}
+.head time{font-variant-numeric:tabular-nums; color:var(--sub); font-size:.9rem}
+.head strong{font:700 1.25rem/2.1rem "Shippori Mincho", serif}
+.place{color:var(--frost); font-size:.92rem}
+.memo{margin:0; max-width:38rem}
+.photos{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.5rem}
+.photos img{width:min(15rem,100%); height:auto; border:6px solid var(--card); box-shadow:0 1px 3px rgba(0,0,0,.15); transition:transform .3s ease-out}
+.photos img:hover{transform:scale(1.03)}
+.empty{color:var(--sub)}
+footer{margin-top:3.2rem; font-size:.82rem; color:var(--sub); line-height:1.8}
+footer a{color:var(--frost)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>{{title}}</h1>
+<p class="lead">{{lead}}</p>
+{{notice}}
+<p class="meta">投稿 {{count}} 件・最終更新 {{now}}・<a href="atom.xml">Atomフィード</a></p>
+<ul class="chips">{{chips}}</ul>
+</header>
+<main>
+{{body}}
+</main>
+<footer>{{footer}}</footer>
+</div>
+</body>
+</html>

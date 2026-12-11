@@ -1,0 +1,5 @@
+deploy/
+test/
+__pycache__/
+article_draft.md
+*.db

@@ -1,0 +1,16 @@
+{
+  "title": "北海道 季節の観測ノート",
+  "lead": "スマホからメールを1通送ると、このページに載ります。気象庁がやめた生物季節観測の、個人版です。",
+  "notice": "<p class=\"notice\">このページは仕組みのデモです。投稿はすべて、作者が試験のために送った<strong>架空の観測</strong>で、写真は<strong>イラスト</strong>です。実際の観測記録ではありません。</p>",
+  "site_url": "https://<初期ドメイン>/kansatsu/",
+  "tag_domain": "<初期ドメイン>",
+  "author": "<名前>",
+  "db": "~/kansatsu/data/kansatsu.db",
+  "out_dir": "~/www/kansatsu",
+  "maildir": "~/MailBox/<ユーザー名>/maildir",
+  "allow_from": [
+    "you@example.com"
+  ],
+  "secret_tag": "#好きな合言葉",
+  "footer": "さくらのレンタルサーバ（スタンダード）だけで動いています。メールの受信箱をコントロールパネルのCRONで読み、Python 3.8 の標準ライブラリで書き出しています。"
+}

@@ -1,0 +1,8 @@
+{
+ "queue": "queue.json",
+ "state": "~/kansatsu/data/demo_state.txt",
+ "from": "you@example.com",
+ "to": "<投稿用アドレス>@<初期ドメイン>",
+ "secret_tag": "#好きな合言葉",
+ "signature": "iPhoneから送信"
+}
