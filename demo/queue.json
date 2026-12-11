@@ -1,290 +1,146 @@
 [
  {
-  "subject": "初氷",
-  "place": "札幌市中央区・近所の公園",
-  "memo": "朝、水たまりに薄い氷。靴の先でつつくとパリッと割れた。",
-  "image": "demo-01-ice.jpg"
+  "subject": "冬至のゆず湯",
+  "place": "札幌市内の銭湯",
+  "memo": "湯船にゆずがぷかぷか浮いていた。入口に「本日ゆず湯」の札。",
+  "image": "demo-01-yuzu.jpg"
  },
  {
-  "subject": "霜柱",
-  "place": "札幌市豊平区・空き地",
-  "memo": "土が持ち上がって、1cmくらいの霜柱が並んでいた。",
-  "image": "demo-02-frost.jpg"
+  "subject": "門松づくり",
+  "place": "札幌市内の神社",
+  "memo": "氏子さんたちが竹を斜めに切りそろえていた。",
+  "image": "demo-02-kadomatsu.jpg"
  },
  {
-  "subject": "つらら",
-  "place": "札幌市北区・アパートの軒先",
-  "memo": "軒先に30cmくらいのつららが3本。昼に少し溶けて、夕方また伸びた。",
-  "image": "demo-03-icicle.jpg"
+  "subject": "町内会の餅つき",
+  "place": "札幌市内の町内会館",
+  "memo": "臼と杵で3臼。つきたてにきなこと大根おろし。",
+  "image": "demo-03-mochi.jpg"
  },
  {
-  "subject": "シマエナガ",
-  "place": "札幌市南区・川沿いの林",
-  "memo": "白い小鳥が5、6羽、枝から枝へ。鳴き声は「ジュリリ」。",
-  "image": "demo-04-bird.jpg"
+  "subject": "年越しの鐘",
+  "place": "札幌市内のお寺",
+  "memo": "並んだ人が順番に1回ずつついていた。",
+  "image": "demo-04-bell.jpg"
  },
  {
-  "subject": "窓の霜の花",
-  "place": "札幌市西区・自宅の北側の窓",
-  "memo": "外は-9℃。窓ガラスの下のほうに、羽のような模様の霜。",
-  "image": "demo-05-window.jpg"
+  "subject": "初詣",
+  "place": "札幌市内の神社",
+  "memo": "参道に屋台が並んで、甘酒の湯気が立っていた。",
+  "image": "demo-05-hatsumode.jpg"
  },
  {
-  "subject": "除雪車",
-  "place": "札幌市東区・市道",
-  "memo": "夜中に除雪車の音。朝には道の両側に雪の山ができていた。",
-  "image": "demo-06-plow.jpg"
+  "subject": "七草がゆ",
+  "place": "札幌市内の食堂",
+  "memo": "店先に「七草がゆあります」の貼り紙。",
+  "image": "demo-06-nanakusa.jpg"
  },
  {
-  "subject": "ナナカマドの実と雪",
-  "place": "札幌市中央区・大通公園の近く",
-  "memo": "赤い実の上に雪がのっていた。ヒヨドリがついばみに来る。",
-  "image": "demo-07-berry.jpg"
+  "subject": "鏡開き",
+  "place": "札幌市内の町内会館",
+  "memo": "割った鏡餅で、おしるこがふるまわれた。",
+  "image": "demo-07-kagami.jpg"
  },
  {
-  "subject": "けあらし",
-  "place": "小樽市・港",
-  "memo": "海面から湯気のような霧が立っていた。気温は-11℃。",
-  "image": "demo-08-steam.jpg"
+  "subject": "どんど焼き",
+  "place": "札幌市内の神社",
+  "memo": "しめ飾りを燃やす火。お団子を焼く人もいた。",
+  "image": "demo-08-dondo.jpg"
  },
  {
-  "subject": "つるつる路面",
-  "place": "札幌市中央区・横断歩道",
-  "memo": "昼に溶けた雪が夜に凍って、横断歩道がつるつる。砂がまかれていた。",
-  "image": "demo-09-road.jpg"
+  "subject": "子ども会の雪像づくり",
+  "place": "札幌市内の公園",
+  "memo": "雪を固めて、すべり台を作っていた。",
+  "image": "demo-09-snowslide.jpg"
  },
  {
-  "subject": "ダイヤモンドダスト",
-  "place": "旭川市・郊外",
-  "memo": "朝日に空気がきらきら光った。-20℃を下回った朝。",
-  "image": "demo-10-dust.jpg"
+  "subject": "氷のキャンドル",
+  "place": "札幌市内の商店街",
+  "memo": "バケツで凍らせた氷の器に、ろうそくが並んでいた。",
+  "image": "demo-10-candle.jpg"
  },
  {
-  "subject": "雪だるま",
-  "place": "札幌市白石区・公園",
-  "memo": "誰かが作った雪だるま。目はナナカマドの実。",
-  "image": "demo-11-snowman.jpg"
+  "subject": "歩くスキーの会",
+  "place": "札幌市内の河川敷",
+  "memo": "圧雪したコースを10人ほどが歩いていた。",
+  "image": "demo-11-xc.jpg"
  },
  {
-  "subject": "結氷",
-  "place": "札幌市中央区・池",
-  "memo": "池の全面が凍った。カモは端の凍っていないところに集まっていた。",
-  "image": "demo-12-pond.jpg"
+  "subject": "冬の朝市",
+  "place": "札幌市内の市場",
+  "memo": "湯気の立つ汁物の屋台に行列。",
+  "image": "demo-12-market.jpg"
  },
  {
-  "subject": "雪の結晶",
-  "place": "札幌市北区・ベランダ",
-  "memo": "黒い手袋に落ちた雪が、ちゃんと六角形の形をしていた。",
-  "image": "demo-13-flake.jpg"
+  "subject": "スケートリンク開き",
+  "place": "札幌市内の公園",
+  "memo": "水をまいて凍らせたリンクが、今日から使えるようになった。",
+  "image": "demo-13-rink.jpg"
  },
  {
-  "subject": "ハクチョウの声",
-  "place": "千歳市・川の上空",
-  "memo": "朝、頭の上を「コォー、コォー」と鳴きながら南へ。",
-  "image": "demo-14-swan.jpg"
+  "subject": "雪合戦大会",
+  "place": "札幌市内の公園",
+  "memo": "雪のとりでを挟んで、5人ずつのチーム戦。",
+  "image": "demo-14-yukigassen.jpg"
  },
  {
-  "subject": "ツララが落ちた",
-  "place": "札幌市中央区・ビルの角",
-  "memo": "昼の暖かさで、軒のつららが歩道に落ちていた。注意の札が立っていた。",
-  "image": "demo-15-icefall.jpg"
+  "subject": "かまくら",
+  "place": "札幌市内の公園",
+  "memo": "子ども会が作ったかまくら。中に小さなろうそく。",
+  "image": "demo-15-kamakura.jpg"
  },
  {
-  "subject": "キタキツネの足跡",
-  "place": "札幌市南区・公園の雪原",
-  "memo": "一直線に並んだ小さな足跡。林のほうへ続いていた。",
-  "image": "demo-16-fox.jpg"
+  "subject": "節分の豆まき",
+  "place": "札幌市内の神社",
+  "memo": "北海道らしく、まくのは殻つきの落花生。",
+  "image": "demo-16-setsubun.jpg"
  },
  {
-  "subject": "雪庇",
-  "place": "札幌市豊平区・物置の屋根",
-  "memo": "屋根の端から雪がひさしのように張り出していた。",
-  "image": "demo-17-cornice.jpg"
+  "subject": "雪中運動会",
+  "place": "札幌市内の小学校",
+  "memo": "雪の上で綱引きとそりリレー。",
+  "image": "demo-17-undokai.jpg"
  },
  {
-  "subject": "凍った洗濯物",
-  "place": "札幌市西区・ベランダ",
-  "memo": "外に干したタオルが板のように固まった。",
-  "image": "demo-18-laundry.jpg"
+  "subject": "ワカサギ釣り",
+  "place": "道内の湖",
+  "memo": "氷に穴をあけて、テントの中で糸を垂らしていた。",
+  "image": "demo-18-wakasagi.jpg"
  },
  {
-  "subject": "ロードヒーティングの湯気",
-  "place": "札幌市中央区・坂道",
-  "memo": "坂道の路面だけ雪がなく、うっすら湯気が出ていた。",
-  "image": "demo-19-heating.jpg"
+  "subject": "そり遊びの日",
+  "place": "札幌市内の公園",
+  "memo": "坂の下に、そりの順番待ちの列。",
+  "image": "demo-19-sori.jpg"
  },
  {
-  "subject": "ヒヨドリ",
-  "place": "札幌市中央区・街路樹",
-  "memo": "ナナカマドの木に4羽。実を丸飲みしていた。",
-  "image": "demo-20-bulbul.jpg"
+  "subject": "冬の花火",
+  "place": "札幌市内の公園",
+  "memo": "雪の上で見る花火。音が雪に吸われて少し小さい。",
+  "image": "demo-20-hanabi.jpg"
  },
  {
-  "subject": "初スケート",
-  "place": "札幌市中央区・公園の特設リンク",
-  "memo": "リンクに水をまいて凍らせる作業をしていた。",
-  "image": "demo-21-rink.jpg"
+  "subject": "雪灯籠",
+  "place": "札幌市内の住宅街",
+  "memo": "家の前に、雪を固めた灯籠がいくつも並んでいた。",
+  "image": "demo-21-toro.jpg"
  },
  {
-  "subject": "雪あかり",
-  "place": "札幌市東区・住宅街",
-  "memo": "夜、街灯の光が雪に反射して空がほんのり明るい。",
-  "image": "demo-22-glow.jpg"
+  "subject": "寒稽古",
+  "place": "札幌市内の体育館",
+  "memo": "朝6時から、子どもたちの元気な声。",
+  "image": "demo-22-kangeiko.jpg"
  },
  {
-  "subject": "吹きだまり",
-  "place": "石狩市・海沿いの道",
-  "memo": "風で雪が道の片側に高く積もっていた。",
-  "image": "demo-23-drift.jpg"
- },
- {
-  "subject": "つぼ足",
-  "place": "札幌市北区・歩道",
-  "memo": "除雪されていない歩道。靴が雪に沈んで歩きにくい。",
-  "image": "demo-24-steps.jpg"
- },
- {
-  "subject": "エゾリス",
-  "place": "札幌市中央区・円山公園",
-  "memo": "冬毛でふさふさ。雪の上を跳ねるように走っていった。",
-  "image": "demo-25-squirrel.jpg"
- },
- {
-  "subject": "氷柱の中の葉",
-  "place": "札幌市南区・沢沿い",
-  "memo": "沢のしぶきが凍って、葉っぱを閉じ込めていた。",
-  "image": "demo-26-leaf.jpg"
- },
- {
-  "subject": "霧氷",
-  "place": "札幌市南区・定山渓の近く",
-  "memo": "木の枝が白く縁取られていた。気温は-14℃。",
-  "image": "demo-27-rime.jpg"
- },
- {
-  "subject": "雪かき初日",
-  "place": "札幌市白石区・家の前",
-  "memo": "朝から30分の雪かき。重い雪だった。",
-  "image": "demo-28-shovel.jpg"
- },
- {
-  "subject": "融雪剤",
-  "place": "札幌市中央区・歩道橋",
-  "memo": "歩道橋の階段に茶色い砂がまかれていた。",
-  "image": "demo-29-sand.jpg"
- },
- {
-  "subject": "カラスの水浴び",
-  "place": "札幌市北区・川",
-  "memo": "凍っていない流れの端で、カラスが水浴びしていた。",
-  "image": "demo-30-crow.jpg"
- },
- {
-  "subject": "屋根の雪おろし",
-  "place": "岩見沢市・住宅",
-  "memo": "屋根の上で雪おろしをする人。1m近く積もっていた。",
-  "image": "demo-31-roof.jpg"
- },
- {
-  "subject": "初日の出の下見",
-  "place": "小樽市・展望台",
-  "memo": "雲が多かったが、海の向こうがうっすら赤くなった。",
-  "image": "demo-32-sunrise.jpg"
- },
- {
-  "subject": "雪の音",
-  "place": "札幌市西区・林の中",
-  "memo": "しんしんと降る日は、車の音が吸い込まれて静か。",
-  "image": "demo-33-quiet.jpg"
- },
- {
-  "subject": "氷の花",
-  "place": "札幌市南区・凍った池の上",
-  "memo": "氷の表面に、白い花のような霜が点々と育っていた。",
-  "image": "demo-34-flower.jpg"
- },
- {
-  "subject": "サケの遡上の跡",
-  "place": "札幌市南区・豊平川",
-  "memo": "浅瀬に役目を終えたサケ。カモメが集まっていた。",
-  "image": "demo-35-salmon.jpg"
- },
- {
-  "subject": "凍結した噴水",
-  "place": "札幌市中央区・公園",
-  "memo": "噴水が止められ、水たまりがそのまま凍っていた。",
-  "image": "demo-36-fountain.jpg"
- },
- {
-  "subject": "ミヤマカケス",
-  "place": "札幌市南区・林",
-  "memo": "青い羽が見えた。ドングリを運んでいた。",
-  "image": "demo-37-jay.jpg"
+  "subject": "ひな人形の展示",
+  "place": "札幌市内の図書館",
+  "memo": "入口に段飾り。少し早めの展示。",
+  "image": "demo-23-hina.jpg"
  },
  {
   "subject": "雪まつりの準備",
-  "place": "札幌市中央区・大通公園",
+  "place": "札幌市内の公園",
   "memo": "トラックが雪を運び込み始めていた。",
-  "image": "demo-38-festival.jpg"
- },
- {
-  "subject": "鼻毛が凍る朝",
-  "place": "旭川市・駅前",
-  "memo": "-18℃。息を吸うと鼻の中がぱりぱりした。",
-  "image": "demo-39-cold.jpg"
- },
- {
-  "subject": "冬至",
-  "place": "札幌市中央区",
-  "memo": "日の入りは16時過ぎ。ゆず湯にした。",
-  "image": "demo-40-solstice.jpg"
- },
- {
-  "subject": "ツグミ",
-  "place": "札幌市豊平区・畑",
-  "memo": "雪の上をちょんちょん跳ねて、胸を張って止まる。",
-  "image": "demo-41-thrush.jpg"
- },
- {
-  "subject": "氷点下の虹（幻日）",
-  "place": "旭川市・郊外",
-  "memo": "太陽の左右に、小さな虹のような光が出ていた。",
-  "image": "demo-42-parhelion.jpg"
- },
- {
-  "subject": "スノーダンプ",
-  "place": "札幌市東区・駐車場",
-  "memo": "車の周りの雪をスノーダンプで運び出した。",
-  "image": "demo-43-dump.jpg"
- },
- {
-  "subject": "吹雪",
-  "place": "札幌市北区",
-  "memo": "横から雪が吹きつけて、向かいの家が見えない時間があった。",
-  "image": "demo-44-blizzard.jpg"
- },
- {
-  "subject": "凍った川",
-  "place": "旭川市・忠別川",
-  "memo": "川の両岸から氷が張り出して、真ん中だけ流れていた。",
-  "image": "demo-45-river.jpg"
- },
- {
-  "subject": "ナナカマドの実がなくなった",
-  "place": "札幌市中央区・街路樹",
-  "memo": "先週まで赤かった木が、すっかり食べつくされていた。",
-  "image": "demo-46-empty.jpg"
- },
- {
-  "subject": "雪の上の影",
-  "place": "札幌市南区・公園",
-  "memo": "晴れた昼、雪の上の木の影が青っぽく見えた。",
-  "image": "demo-47-shadow.jpg"
- },
- {
-  "subject": "寒の戻り",
-  "place": "札幌市中央区",
-  "memo": "昨日は0℃近かったのに、今朝は-12℃。道がまたつるつる。",
-  "image": "demo-48-back.jpg"
+  "image": "demo-24-festival.jpg"
  }
 ]

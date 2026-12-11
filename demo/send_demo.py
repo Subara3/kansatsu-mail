@@ -31,8 +31,9 @@ def main():
         m["Subject"] = Header("{} {}".format(p["subject"], cfg["secret_tag"]), "utf-8")
         m["From"] = cfg["from"]; m["To"] = cfg["to"]
         m["Date"] = formatdate(localtime=True); m["Message-ID"] = make_msgid(domain=cfg["from"].split("@")[1])
-        m.attach(MIMEText("{}\n{}\n\n（デモ投稿）\n-- \n{}".format(p["place"], p["memo"], cfg["signature"]), "plain", "utf-8"))
-        img = open(os.path.join(here, "img", p["image"]), "rb").read()
+        mark = "\n\n（デモ投稿）" if p.get("demo", True) else ""   # 本物の写真の投稿には付けない
+        m.attach(MIMEText("{}\n{}{}\n-- \n{}".format(p["place"], p["memo"], mark, cfg["signature"]), "plain", "utf-8"))
+        img = open(os.path.join(here, p.get("dir", "img"), p["image"]), "rb").read()
         part = MIMEImage(img, "jpeg"); part.add_header("Content-Disposition", "attachment", filename=p["image"])
         m.attach(part)
         raw = m.as_bytes()
