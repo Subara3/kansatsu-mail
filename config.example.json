@@ -1,16 +1,19 @@
 {
-  "title": "北海道 季節の観測ノート",
-  "lead": "スマホからメールを1通送ると、このページに載ります。気象庁がやめた生物季節観測の、個人版です。",
-  "notice": "<p class=\"notice\">このページは仕組みのデモです。投稿はすべて、作者が試験のために送った<strong>架空の観測</strong>で、写真は<strong>イラスト</strong>です。実際の観測記録ではありません。</p>",
-  "site_url": "https://<初期ドメイン>/kansatsu/",
-  "tag_domain": "<初期ドメイン>",
-  "author": "<名前>",
-  "db": "~/kansatsu/data/kansatsu.db",
-  "out_dir": "~/www/kansatsu",
-  "maildir": "~/MailBox/<ユーザー名>/maildir",
-  "allow_from": [
-    "you@example.com"
-  ],
-  "secret_tag": "#好きな合言葉",
-  "footer": "さくらのレンタルサーバ（スタンダード）だけで動いています。メールの受信箱をコントロールパネルのCRONで読み、Python 3.8 の標準ライブラリで書き出しています。"
+ "title": "季節の観測ノート",
+ "lead": "北海道で見かけた冬のしるしを、スマホからメール1通で記録しています。気象庁が2021年にやめた生物季節観測の、個人版です。",
+ "notice": "<div class=\"notice\"><p>このページは仕組みのデモです。投稿はすべて、作者が試験のために送った<strong>架空の観測</strong>で、画像は<strong>イラスト</strong>です。実際の観測記録ではありません。</p></div>",
+ "site_url": "https://<初期ドメイン>/kansatsu/",
+ "tag_domain": "<初期ドメイン>",
+ "author": "<名前>",
+ "db": "~/kansatsu/data/kansatsu.db",
+ "out_dir": "~/www/kansatsu",
+ "maildir": "~/MailBox/<ユーザー名>/maildir",
+ "allow_from": [
+  "you@example.com"
+ ],
+ "secret_tag": "#好きな合言葉",
+ "footer": "<p>さくらのレンタルサーバ（スタンダード）だけで動いています。届いたメールをコントロールパネルのCRONが1時間ごとに読み、Python 3.8 の標準ライブラリでこのページとAtomフィードを書き出しています。<a href=\"https://github.com/Subara3/kansatsu-mail\">ソースコード</a></p><ul class=\"stack\"><li>SAKURA RENTAL SERVER</li><li>MAILDIR</li><li>CRON</li><li>PYTHON 3.8 STDLIB</li><li>SQLITE</li><li>ATOM</li></ul>",
+ "howto": "<section class=\"howto\"><div><h2>メールを1通送ると、ここに載ります。</h2><p>件名に見たもの、本文の1行目に場所、2行目からメモ。写真を添付すれば一緒に載ります。写真の位置情報は、公開する前に消しています。</p></div><div class=\"mail\" aria-label=\"投稿メールの見本\"><dl><dt>To</dt><dd><code>投稿用のアドレス</code></dd><dt>Subject</dt><dd>初氷 <code>＋合言葉</code></dd></dl><div class=\"body\">札幌市中央区・近所の公園\n朝、水たまりに薄い氷。靴の先でつつくとパリッと割れた。<span class=\"att\">📎 IMG_0412.jpg</span></div></div></section>",
+ "badge_marker": "（デモ投稿）",
+ "badge_label": "DEMO"
 }

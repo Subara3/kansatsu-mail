@@ -65,20 +65,68 @@ def gps(deg):
     d = int(deg); m = int((deg - d) * 60); s = ((deg - d) * 60 - m) * 60
     return (Fraction(d), Fraction(m), Fraction(round(s * 100), 100))
 
+PALETTES = {  # 空の上→下、山の色、地面の影
+    "day":   ("#9ec3da", "#e9f1f4", ["#7f9fb3", "#a9c0cd", "#cbd9e0"], "#dfe8ee"),
+    "dawn":  ("#e7a98c", "#f6e3c8", ["#8a8fa8", "#adaabb", "#cfc6c9"], "#ecdfd8"),
+    "dusk":  ("#4d5b86", "#e2a48f", ["#3d4766", "#5d6688", "#8a8aa6"], "#cfd3e0"),
+    "night": ("#0e1a2c", "#34507a", ["#1a2a43", "#263a59", "#34507a"], "#9fb1c9"),
+}
+NIGHT = {"plow", "glow", "solstice", "blizzard", "quiet"}
+DAWN = {"sunrise", "steam", "dust", "cold", "parhelion", "ice", "frost"}
+DUSK = {"swan", "back", "shadow", "festival", "river"}
+
+
+def lerp(a, b, t):
+    a = tuple(int(a[i:i + 2], 16) for i in (1, 3, 5)); b = tuple(int(b[i:i + 2], 16) for i in (1, 3, 5))
+    return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
+
+
 def draw(kind, title, path, rotate_tag):
-    W, H = 960, 720
+    S = 2; W, H = 960 * S, 720 * S
     random.seed(kind)
-    bg = random.choice(["#cfe3ec", "#e6e1d7", "#dbe7ef", "#e4ebe2", "#d5dfe8", "#e8e8e4", "#efe6e1",
-                        "#cbd8e2", "#d9dcde", "#f1e6cf", "#eef2f4", "#d2e0e6"])
-    im = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(im)
-    random.seed(kind)
-    for _ in range(140):  # 雪のつぶ
-        x, y, r = random.randint(0, W), random.randint(0, H), random.randint(2, 6)
-        d.ellipse((x - r, y - r, x + r, y + r), fill="white")
-    d.rectangle((0, H * 0.72, W, H), fill="#f8fbfc")
-    f1 = ImageFont.truetype(FONT, 72); f2 = ImageFont.truetype(FONT, 30)
-    d.text((60, 220), title, font=f1, fill="#23303a")
-    d.text((60, 330), "デモ用のイラスト（写真ではありません）", font=f2, fill="#b4432f")
+    mood = "night" if kind in NIGHT else "dawn" if kind in DAWN else "dusk" if kind in DUSK else random.choice(["day", "day", "dawn"])
+    top, bottom, hills, shade = PALETTES[mood]
+    im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im)
+    for y in range(H):                                   # 空のグラデーション
+        d.line([(0, y), (W, y)], fill=lerp(top, bottom, min(1, y / (H * 0.7))))
+    cx, cy = random.randint(int(W * .15), int(W * .85)), random.randint(int(H * .12), int(H * .3))
+    r = int(H * .07)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill="#f7f2e4" if mood == "night" else "#fff6e6")
+    base = H * 0.62
+    for k, col in enumerate(hills):                      # 奥から手前へ、雪をかぶった山
+        pts = [(0, H)]; x = -W * .1
+        while x < W * 1.1:
+            pts.append((x, base - random.uniform(.05, .28 - k * .06) * H + k * H * .05))
+            x += random.uniform(W * .12, W * .3)
+        pts.append((W, H))
+        d.polygon(pts, fill=col)
+        for (x1, y1), (x2, y2) in zip(pts[1:-2], pts[2:-1]):
+            if y1 < y2 and y2 - y1 > H * .05:          # 尾根の左上に雪
+                d.polygon([(x1, y1), (x1 + (x2 - x1) * .35, y1 + (y2 - y1) * .35), (x1 - (x2 - x1) * .15, y1 + (y2 - y1) * .3)], fill="#f4f7f8")
+    gy = H * 0.74                                        # 雪の地面
+    d.rectangle((0, gy, W, H), fill="#f6f8f9")
+    d.polygon([(0, gy), (W * .4, gy + H * .05), (W, gy - H * .01), (W, gy + H * .08), (0, gy + H * .1)], fill=shade)
+    trees = sorted((random.uniform(0, W), random.uniform(gy - H * .02, gy + H * .14)) for _ in range(random.randint(4, 9)))
+    for tx, ty in sorted(trees, key=lambda t: t[1]):     # 針葉樹
+        h = random.uniform(.16, .3) * H * (0.7 + (ty - gy) / H * 2)
+        w = h * .42; col = "#1f3a3d" if mood != "night" else "#0b1522"
+        for j in range(3):
+            y0 = ty - h + j * h * .26
+            d.polygon([(tx, y0), (tx - w * (.45 + j * .2), y0 + h * .42), (tx + w * (.45 + j * .2), y0 + h * .42)], fill=col)
+            d.polygon([(tx, y0), (tx - w * (.2 + j * .1), y0 + h * .16), (tx + w * (.2 + j * .1), y0 + h * .16)], fill="#eef3f4")
+        d.rectangle((tx - w * .05, ty - h * .1, tx + w * .05, ty), fill="#3b2f2a")
+    snow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(snow)
+    for _ in range(260 if mood == "night" or kind == "blizzard" else 140):
+        x, y, rr = random.uniform(0, W), random.uniform(0, H), random.uniform(2, 7) * S
+        sd.ellipse((x - rr, y - rr, x + rr, y + rr), fill=(255, 255, 255, random.randint(110, 230)))
+    im = Image.alpha_composite(im.convert("RGBA"), snow)
+    lab = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lab)
+    f = ImageFont.truetype(FONT, 24 * S)
+    text = "ILLUSTRATION｜デモ用のイラスト（写真ではありません）"
+    tw = ld.textlength(text, font=f)
+    ld.rounded_rectangle((28 * S, H - 74 * S, 28 * S + tw + 36 * S, H - 26 * S), radius=24 * S, fill=(20, 30, 40, 170))
+    ld.text((46 * S, H - 66 * S), text, font=f, fill=(255, 255, 255, 240))
+    im = Image.alpha_composite(im, lab).convert("RGB").resize((W // S, H // S), Image.LANCZOS)
     if rotate_tag:
         im = im.rotate(90, expand=True)  # 左に90度寝かせて保存し、Exif の向き=6（右に90度回して表示）で元に戻させる
     ex = Image.Exif()

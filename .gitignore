@@ -3,3 +3,5 @@ test/
 __pycache__/
 article_draft.md
 *.db
+article_zenn.md
+article_zenn_user.md

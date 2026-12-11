@@ -317,41 +317,57 @@ def atom(cfg, items):
     return "\n".join(out) + "\n"
 
 
+WEEK = "月火水木金土日"
+
+
 def page(cfg, items, now):
     e = html.escape
+    marker = cfg.get("badge_marker", "")          # 本文にこの文字があれば、消して札（バッジ）にする
+    label = cfg.get("badge_label", "")
     counts = {}
     for it in items:
         counts[it[2]] = counts.get(it[2], 0) + 1
-    chips = "".join('<li><span>{}</span><b>{}</b></li>'.format(e(k), v)
-                    for k, v in sorted(counts.items(), key=lambda x: -x[1]))
+    chips = "".join('<li><button type="button" data-p="{0}" aria-pressed="false">{0}<b>{1}</b></button></li>'.format(e(k), v)
+                    for k, v in sorted(counts.items(), key=lambda x: (-x[1], x[0])))
     parts, day = [], None
-    for iid, received, phen, place, memo, images in items:
+    for n, (iid, received, phen, place, memo, images) in enumerate(items):
+        no = len(items) - n                       # 古いほうから数えた通し番号
         d = received[:10]
         if d != day:
             if day is not None:
-                parts.append("</ol></section>")
-            parts.append('<section><h2><time datetime="{0}">{0}</time></h2><ol>'.format(d))
+                parts.append("</div></section>")
+            dd = dt.datetime.strptime(d, "%Y-%m-%d")
+            parts.append('<section class="day"><h2><b>{md}</b><span>{y} · {w}</span></h2><div class="cards">'.format(
+                md=dd.strftime("%m.%d"), y=dd.year, w=WEEK[dd.weekday()]))
             day = d
-        figs = "".join(
-            '<img src="img/{f}" alt="{a}" loading="lazy">'.format(
-                f=e(im["file"]), a=e("{}の写真".format(phen)))
-            for im in json.loads(images))
+        badge = ""
+        if marker and marker in memo:
+            memo = memo.replace(marker, "").strip()
+            badge = '<span class="badge">{}</span>'.format(e(label or marker))
+        ims = json.loads(images)
+        fig = ""
+        if ims:
+            fig = '<figure class="ph"><img src="img/{f}" alt="{a}" loading="lazy">{b}</figure>'.format(
+                f=e(ims[0]["file"]), a=e("{}の写真".format(phen)), b=badge)
+            badge = ""
         parts.append(
-            '<li id="i{id}"><p class="head"><time>{t}</time><strong>{p}</strong>'
-            '<span class="place">{pl}</span></p>{m}{f}</li>'.format(
-                id=iid, t=received[11:16], p=e(phen), pl=e(place),
-                m='<p class="memo">{}</p>'.format(e(memo).replace("\n", "<br>")) if memo else "",
-                f='<div class="photos">{}</div>'.format(figs) if figs else ""))
+            '<article class="card" id="i{id}" data-p="{p}">{fig}<div class="txt">{b}'
+            '<p class="when"><time datetime="{iso}">{t}</time><span>No.{no:03d}</span></p>'
+            '<h3>{p}</h3><p class="place">{pl}</p>{m}</div></article>'.format(
+                id=iid, no=no, p=e(phen), fig=fig, b=badge, iso=e(received), t=received[11:16], pl=e(place),
+                m='<p class="memo">{}</p>'.format(e(memo).replace("\n", "<br>")) if memo else ""))
     if day is not None:
-        parts.append("</ol></section>")
+        parts.append("</div></section>")
     if not parts:
         parts.append('<p class="empty">まだ投稿がありません。</p>')
     tpl_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "template.html")
     with open(tpl_path, encoding="utf-8") as f:
         tpl = f.read()
     return (tpl.replace("{{title}}", e(cfg["title"]))
+               .replace("{{lead_text}}", e(re.sub(r"<[^>]+>", "", cfg["lead"])))
                .replace("{{lead}}", cfg["lead"])
                .replace("{{notice}}", cfg.get("notice", ""))
+               .replace("{{howto}}", cfg.get("howto", ""))
                .replace("{{now}}", now)
                .replace("{{count}}", str(len(items)))
                .replace("{{chips}}", chips)
